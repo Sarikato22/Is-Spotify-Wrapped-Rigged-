@@ -5,6 +5,7 @@ This project explores how Spotify Wrapped compares with the listening history in
 ## Notebooks
 
 - **`Spotify_Wrapped_2025_Comparison.ipynb`** compares the 2025 Wrapped summary with the 2025 extended streaming history. It looks at listening minutes and the top artists, songs, and albums. Charts put Wrapped’s ordered top five next to rankings calculated from the exported history.
+- **`Suggested_Wrapped_Formula.ipynb`** tests a proposed hybrid song score based on stream-count and listening-time percentiles, plus a separate album score that balances track plays and breadth.
 - **`Spotify_Analysis_2026.ipynb`** compares the 2026 listening history through **November 15, 2026** with the 2026 Wrapped figures supplied manually by the account owner. It uses the same chart style as the 2025 notebook.
 
 ## 2026 Wrapped data
