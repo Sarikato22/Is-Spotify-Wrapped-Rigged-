@@ -7,6 +7,7 @@ class RankedItem(BaseModel):
     score: float | None = None
     streams: int | None = None
     minutes: float | None = None
+    tracks_used: int | None = None
 
 
 class CategoryComparison(BaseModel):
