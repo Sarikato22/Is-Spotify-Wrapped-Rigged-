@@ -94,7 +94,7 @@ Timestamps are converted to `America/Denver` time and filtered to January 1 thro
  
 Spotify may use different dates, eligibility rules, or ranking methods. A mismatch is something fun to dig into, but it doesn't mean Wrapped is wrong.
  
-## Coming soon: web app
+## Web app
  
-I'm building a React and FastAPI app where you can upload your export and compare your Wrapped with Proposed-Wrapped, no notebooks needed. I'll add the link here when it's ready.
+Try the [Spotify Wrapped comparison app](https://spotify-new-wrapped-app-yj9e.vercel.app/) to compare your Wrapped with Proposed-Wrapped, no notebooks needed.
  
