@@ -1,0 +1,12 @@
+# Personal exports and local data
+/data/
+
+# Local development and notebook files
+**/.DS_Store
+**/.ipynb_checkpoints/
+**/__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+dist/
+.vite/

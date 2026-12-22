@@ -1,22 +1,28 @@
- # Spotify Wrapped vs. listening history
+# Exploring Spotify Wrapped
 
-This project explores how Spotify Wrapped compares with the listening history in the Spotify data export.
+This repository is for exploring how Spotify Wrapped compares with the listening history in a Spotify data export. It contains personal analysis notebooks and experiments with a proposed ranking formula. The comparison app has moved to a separate repository; a link will be added here when it is ready to share.
 
 ## Notebooks
 
-- **`Spotify_Wrapped_2025.ipynb`** compares the 2025 Wrapped summary with the 2025 extended streaming history. It looks at listening minutes and the top artists, songs, and albums. Charts put Wrapped’s ordered top five next to rankings calculated from the exported history.
-- **`Wrapped_vs_My_Formula.ipynb`** puts Spotify’s Wrapped lists beside your proposed versions for 2025 and 2026.
-- **`Suggested_Wrapped_Formula.ipynb`** tests proposed song, artist, and album scores. Artist scores average the five strongest song scores, with missing slots counted as zero.
-- **`Spotify_Analysis_2026.ipynb`** compares the 2026 listening history through **November 15, 2026** with the 2026 Wrapped figures supplied manually by the account owner. It uses the same chart style as the 2025 notebook.
+- **`Spotify_Wrapped_2025.ipynb`** compares the 2025 Wrapped summary with the 2025 extended streaming history. It looks at minutes, artists, songs, and albums. History timestamps are converted to `America/Denver` and filtered to January 1 through November 15, matching Wrapped’s listening window.
+- **`Spotify_Analysis_2026.ipynb`** compares the 2026 Wrapped summary with listening history from January 1 through November 15, 2026. Spotify’s 2026 Wrapped file was not present in the export, so this notebook uses the Wrapped values supplied manually: top artists, songs, albums, and 10,126 minutes.
+- **`Suggested_Wrapped_Formula.ipynb`** explores a proposed scoring method for songs, artists, and albums across 2025 and 2026, with charts for the resulting rankings.
+- **`Wrapped_vs_My_Formula.ipynb`** puts Spotify’s top-five lists beside the rankings from the proposed formula for both years.
 
-## 2026 Wrapped data
+## Proposed-Wrapped scoring
 
-The 2026 Wrapped summary was not present in the Spotify export we received. The 2026 notebook therefore uses the top artists, songs, albums, and 10,126 minutes that the account owner provided manually. The export’s 2026 streaming history is used for the independent history-based calculations. The supplied Wrapped lists do not include per-item play counts, so the charts compare Wrapped rank with history stream counts for artists and songs, and listening time for minutes and albums.
+The proposed formula gives songs equal weight to stream count and listening time. Plays lasting at least 15 seconds add to listening time; a play counts as a stream only when it lasts longer than 30 seconds. Each measure is converted to a percentile rank before the two are averaged. This lets an intentional rewind add time without treating it as another stream.
 
-## Interpretation notes
+An artist’s score is the average of its five strongest song scores. Artists with fewer than five qualifying songs get zeroes for the missing slots, and songs beyond the top five do not add to the score. This limits how much a long catalog can raise an artist’s result.
 
-Our version adds listening time from plays lasting at least 3 seconds, which leaves out very brief taps while you skip songs. In Proposed-Wrapped, plays lasting at least 15 seconds add time, while a play must last longer than 30 seconds to count as a stream. We score songs half by streams and half by listening time. An artist’s score averages its five strongest song scores; missing slots count as zero and songs beyond five do not add to the score. This limits the advantage of a long catalog while letting an intentional rewind add time without treating it as another stream. Spotify's supplied Wrapped values remain as reported.
+Album listening time includes plays lasting at least 15 seconds. An album qualifies when at least seven distinct tracks appear in the history and at least five distinct tracks have a play longer than 30 seconds. Five tracks is the working minimum under the assumption that a typical album has about seven tracks; this gives longer musical soundtracks a fair chance. Qualifying albums receive an even blend of listening-time and tracks-heard percentile ranks.
 
-For albums, album listening time from plays lasting at least 15 seconds. To qualify, an album needs at least 7 different tracks in your history and at least 5 different tracks with a play longer than 30 seconds. We chose five because we assume a typical album has about seven tracks, which gives musicals with longer tracklists a fair chance. Qualifying albums are ranked using an even mix of listening time and the number of tracks heard.
+For the separate minutes comparison, the notebooks add logged time from plays lasting at least 3 seconds. Spotify’s Wrapped total is shown as reported.
 
-The notebooks calculate rankings from logged milliseconds played. Spotify Wrapped may use different listening windows, eligibility rules, or ranking methods, so differences are descriptive and do not by themselves establish an error in Wrapped. For 2026, the history window is January 1 through November 15 inclusive, using the `America/Denver` timezone.
+## Local data
+
+Personal Spotify exports are excluded from the current Git tree. The notebooks keep their saved charts and tables so readers can see the analysis without access to the underlying export. To run the notebooks locally, place your export under `data/my_spotify_data/Spotify Extended Streaming History/`. The notebooks search for this folder from their current location or a parent folder.
+
+## Reading the comparisons
+
+These notebooks compare logged listening history with Spotify’s reported Wrapped results. Spotify may apply different listening windows, eligibility rules, or ranking methods, so a mismatch is a prompt for investigation rather than proof that Wrapped is wrong.
