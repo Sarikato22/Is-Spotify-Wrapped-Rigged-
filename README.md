@@ -16,6 +16,10 @@ Each notebook runs on its own, so start wherever you're curious.
 | `Spotify_Analysis_2026.ipynb` | Same question for 2026, with Wrapped results entered by hand |
 | `Suggested_Wrapped_Formula.ipynb` | What would my top songs, artists, and albums be under Proposed-Wrapped? (with charts) |
 | `Wrapped_vs_My_Formula.ipynb` | How do Spotify's top fives stack up against Proposed-Wrapped for both years? |
+
+## Web app
+ 
+Try the [Spotify Wrapped comparison app](https://spotify-new-wrapped-app-yj9e.vercel.app/) to compare your Wrapped with Proposed-Wrapped, no notebooks needed.
  
 ## Run it with your own data
  
@@ -93,8 +97,4 @@ This comparison is separate. The notebooks add up time from plays of at least 3 
 Timestamps are converted to `America/Denver` time and filtered to January 1 through November 15. If you live somewhere else, you may want to change the time zone.
  
 Spotify may use different dates, eligibility rules, or ranking methods. A mismatch is something fun to dig into, but it doesn't mean Wrapped is wrong.
- 
-## Web app
- 
-Try the [Spotify Wrapped comparison app](https://spotify-new-wrapped-app-yj9e.vercel.app/) to compare your Wrapped with Proposed-Wrapped, no notebooks needed.
  
